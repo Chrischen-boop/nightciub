@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS | 複合式餐酒館</title>
+  <style>
+    /* 基礎變數與重置 */
+    :root {
+      --neon-pink: #ff2a6d;
+      --neon-blue: #05d9e8;
+      --neon-purple: #b100e8;
+      --dark-bg: #0a0a0c;
+      --text-main: #f0f0f0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* 導覽列 */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(10,10,12,0.9) 0%, rgba(10,10,12,0) 100%);
+      backdrop-filter: blur(4px);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&q=80&w=2000');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+      filter: brightness(0.3) contrast(1.2);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    /* SVG 霓虹文字動畫 */
+    .neon-svg {
+      width: 100%;
+      height: 200px;
+    }
+
+    .neon-text {
+      font-size: 120px;
+      font-weight: 900;
+      text-transform: uppercase;
+      fill: transparent;
+      stroke: var(--neon-blue);
+      stroke-width: 2px;
+      stroke-dasharray: 500;
+      stroke-dashoffset: 500;
+      animation: 
+        draw 2s cubic-bezier(0.25, 1, 0.5, 1) forwards,
+        flicker 4s infinite 2s;
+      filter: drop-shadow(0 0 10px var(--neon-blue)) drop-shadow(0 0 30px var(--neon-blue));
+    }
+
+    @keyframes draw {
+      100% { stroke-dashoffset: 0; fill: rgba(5, 217, 232, 0.1); }
+    }
+
+    @keyframes flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        stroke: var(--neon-blue);
+        filter: drop-shadow(0 0 10px var(--neon-blue)) drop-shadow(0 0 30px var(--neon-blue));
+      }
+      20%, 24%, 55% {
+        stroke: #333;
+        filter: none;
+      }
+    }
+
+    .hero-sub {
+      font-size: 1.2rem;
+      letter-spacing: 8px;
+      color: #aaa;
+      margin-top: -20px;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 1s ease forwards 1.5s;
+    }
+
+    /* 區塊通用設定 */
+    section {
+      padding: 100px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #fff;
+      display: inline-block;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 50%;
+      height: 3px;
+      background: var(--neon-pink);
+      box-shadow: 0 0 10px var(--neon-pink);
+    }
+
+    /* 關於/氛圍區塊 (Grid) */
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .vibe-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #999;
+      margin-bottom: 20px;
+    }
+
+    .vibe-text strong {
+      color: var(--neon-blue);
+      font-weight: normal;
+    }
+
+    .vibe-img-wrapper {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .vibe-img-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border: 1px solid var(--neon-purple);
+      transform: translate(15px, 15px);
+      z-index: -1;
+      transition: transform 0.3s ease;
+    }
+
+    .vibe-img-wrapper:hover::before {
+      transform: translate(5px, 5px);
+    }
+
+    .vibe-img-wrapper img {
+      width: 100%;
+      display: block;
+      filter: grayscale(30%) contrast(1.2);
+      transition: filter 0.5s ease, transform 0.5s ease;
+    }
+
+    .vibe-img-wrapper:hover img {
+      filter: grayscale(0%) contrast(1.1);
+      transform: scale(1.02);
+    }
+
+    /* 精選項目區塊 */
+    .menu-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .menu-card {
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      overflow: hidden;
+      group: hover;
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      opacity: 0.7;
+      transition: opacity 0.3s, transform 0.5s;
+    }
+
+    .menu-card:hover img {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .menu-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    }
+
+    .menu-info h3 {
+      font-size: 1.5rem;
+      color: var(--neon-pink);
+      margin-bottom: 5px;
+    }
+
+    .menu-info p {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    /* 常駐訂位按鈕 (消費衝動收口) */
+    .cta-float {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      z-index: 999;
+    }
+
+    .btn-reserve {
+      background: transparent;
+      color: #fff;
+      border: 2px solid var(--neon-pink);
+      padding: 16px 32px;
+      font-size: 1rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(255, 42, 109, 0.4);
+      transition: all 0.3s;
+    }
+
+    .btn-reserve::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--neon-pink);
+      transition: all 0.4s ease;
+      z-index: -1;
+    }
+
+    .btn-reserve:hover::before {
+      left: 0;
+    }
+
+    .btn-reserve:hover {
+      box-shadow: 0 0 30px rgba(255, 42, 109, 0.8);
+      color: #000;
+    }
+
+    /* 進入視窗動畫用的 class */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RWD 處理 */
+    @media (max-width: 768px) {
+      .neon-text { font-size: 80px; }
+      .hero-sub { font-size: 0.9rem; letter-spacing: 4px; }
+      .vibe-grid { grid-template-columns: 1fr; }
+      header { padding: 15px 20px; }
+      .cta-float { bottom: 20px; right: 20px; }
+      .btn-reserve { padding: 12px 24px; font-size: 0.9rem; }
+    }
+
+    @media (max-width: 480px) {
+      .neon-text { font-size: 50px; }
+      .neon-svg { height: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">NEXUS</div>
+  </header>
+
+  <!-- 首圖區塊與 SVG 動畫 -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <svg class="neon-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <text x="50%" y="60%" text-anchor="middle" class="neon-text">NEXUS</text>
+      </svg>
+      <div class="hero-sub">Bistro & Night Lounge</div>
+    </div>
+  </div>
+
+  <!-- 空間氛圍區塊 -->
+  <section id="vibe" class="reveal">
+    <h2 class="section-title">Sensory Overload.</h2>
+    <div class="vibe-grid">
+      <div class="vibe-text">
+        <p>拋棄規則。NEXUS 解構了傳統餐酒館的乏味，將高頻率的夜店聲光與主廚級的味覺體驗進行重組。</p>
+        <p>這裡沒有白桌布，只有 <strong>高對比的感官刺激</strong>。從晚上 8 點的微醺，到凌晨 3 點的低音震盪，環境光線會隨時間軸推移，改變空間的物理性質。</p>
+        <p>You don't just eat here. You experience the frequency.</p>
+      </div>
+      <div class="vibe-img-wrapper">
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=800" alt="夜店風格吧台">
+      </div>
+    </div>
+  </section>
+
+  <!-- 視覺化菜單預覽 -->
+  <section id="menu" class="reveal">
+    <h2 class="section-title">Signature Drops.</h2>
+    <div class="menu-showcase">
+      <!-- 項目 1 -->
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=600" alt="特調雞尾酒">
+        <div class="menu-info">
+          <h3>Cyberpunk '84</h3>
+          <p>琴酒 / 藍柑橘 / 煙燻迷迭香 / 霓虹漸層</p>
+        </div>
+      </div>
+      <!-- 項目 2 -->
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=600" alt="炭火和牛">
+        <div class="menu-info">
+          <h3>Void Wagyu</h3>
+          <p>M9 澳洲和牛 / 黑松露 / 活性碳鹽 / 瞬間高溫炙烤</p>
+        </div>
+      </div>
+      <!-- 項目 3 -->
+      <div class="menu-card">
+        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&q=80&w=600" alt="分子調酒">
+        <div class="menu-info">
+          <h3>Neon Matrix</h3>
+          <p>伏特加 / 螢光綠茶粹取 / 氮氣泡沫 / 視覺系酒感</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常駐訂位 CTA -->
+  <div class="cta-float">
+    <button class="btn-reserve" onclick="alert('實務上這裡會觸發訂位 Modal 或串接 inline 訂位系統')">
+      Reserve Now
+    </button>
+  </div>
+
+  <script>
+    // 建立 Intersection Observer 來處理滾動出現動畫
+    // 變量邏輯：當元素進入 viewport 15% 時，加上 active class 觸發 CSS transition
+    document.addEventListener("DOMContentLoaded", () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: "0px",
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            // 觸發後即取消觀察，節省效能
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      const revealElements = document.querySelectorAll(".reveal");
+      revealElements.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
